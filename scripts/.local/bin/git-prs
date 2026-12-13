@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Render the open PRs of the current repo as markdown in glow (titles link to PRs).
+set -euo pipefail
+
+gh pr list --state open --limit 200 --json number,title,url,body --jq \
+  '.[] | "## [#\(.number) \(.title)](\(.url))\n\n\(.body // "")\n\n---"' |
+  glow -p -

@@ -177,3 +177,18 @@ pdf2jpeg() {
 
 # Machine/work-specific config (untracked; dotfiles repo is public)
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+glow() { command glow -p -w "${COLUMNS:-80}" "$@"; }
+
+# Throwaway nvim scratch buffer: work in a temp dir that is deleted on quit
+scratch() {
+    local dir
+    dir=$(mktemp -d "${TMPDIR:-/tmp}/scratch.XXXXXX") || return 1
+    # Quit commands (:q :wq :x ZZ) all force-quit and discard; nothing is ever saved
+    (cd "$dir" && nvim scratch.txt \
+        -c 'cnoreabbrev <expr> q getcmdtype()==":" && getcmdline()=="q" ? "q!" : "q"' \
+        -c 'cnoreabbrev <expr> wq getcmdtype()==":" && getcmdline()=="wq" ? "q!" : "wq"' \
+        -c 'cnoreabbrev <expr> x getcmdtype()==":" && getcmdline()=="x" ? "q!" : "x"' \
+        -c 'nnoremap ZZ <Cmd>qa!<CR>')
+    rm -rf "$dir"
+}

@@ -11,6 +11,19 @@ vim.api.nvim_create_autocmd("FileType", {
     -- ftplugin adds "l", which skips auto-wrap on lines already longer than
     -- textwidth; notes predating textwidth=80 are mostly such lines
     vim.opt_local.formatoptions:remove("l")
+
+    -- never hard-wrap markdown table rows: a "|" line is always wider than
+    -- textwidth, so auto-wrap would split the row and break the table
+    local buf = vim.api.nvim_get_current_buf()
+    local prose_tw = vim.go.textwidth
+    vim.api.nvim_create_autocmd({ "InsertEnter", "CursorMovedI" }, {
+      group = vim.api.nvim_create_augroup("md_table_no_hardwrap_" .. buf, { clear = true }),
+      buffer = buf,
+      callback = function()
+        local in_table = vim.api.nvim_get_current_line():match("^%s*|") ~= nil
+        vim.bo[buf].textwidth = in_table and 0 or prose_tw
+      end,
+    })
   end,
 })
 -- python's indent script skips brackets inside comments/strings via a legacy

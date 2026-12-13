@@ -12,4 +12,16 @@ return {
 	opts = {
 		image = { enabled = true },
 	},
+	config = function(_, opts)
+		-- snacks sends an XTVERSION query (ESC[>q) to detect the terminal and
+		-- waits for the reply. Inside tmux (escape-time 10ms) a late or split
+		-- reply gets read as Alt-P plus typed text, which is the stray
+		-- ">|kitty(0.49.0)" that shows up in the picker prompt. The SNACKS_KITTY
+		-- override above is applied after that query is sent, so pre-seed the
+		-- detection result to skip the query entirely.
+		if vim.env.KITTY_WINDOW_ID then
+			require("snacks.image.terminal")._terminal = { terminal = "kitty", version = "unknown" }
+		end
+		require("snacks").setup(opts)
+	end,
 }

@@ -30,7 +30,7 @@ return {
 				-- It turns out it was Treesitter having trouble parsing the files.
 				-- With this change, the previewer will not add syntax highlighting to files larger than 100KB
 				-- (Yes, I know you shouldn't have 100KB minified files in source control.)
-				syntax_limit_b = 1024 * 100, -- 100KB
+				syntax_limit_b = 1024 * 1024, -- 1MB
 			},
 		},
 		grep = {

@@ -68,7 +68,9 @@ brew install --cask \
 
 log "Stowing dotfiles"
 cd "$(dirname "${BASH_SOURCE[0]}")"
-stow --restow nvim git nix tmux zshrc kitty inputrc scripts claude
+# claude is deliberately not stowed: work and personal Claude configs differ,
+# and ~/.claude/settings.json is a real file on each machine, not a link.
+stow --restow nvim git nix tmux zshrc kitty inputrc scripts
 
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
 	log "Installing Tmux Plugin Manager"

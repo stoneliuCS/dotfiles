@@ -20,3 +20,7 @@ claude/.claude/skills/pi-ask
 .sfdx/
 .sf/
 nvim/.config/nvim/null/
+
+# Work-only tooling: kept on disk, never committed (public repo).
+claude/.claude/commands/optimize.md
+nvim/.config/nvim/lua/plugins/sf.lua

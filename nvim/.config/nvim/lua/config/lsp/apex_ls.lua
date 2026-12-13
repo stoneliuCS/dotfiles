@@ -4,8 +4,18 @@
 return {
 	cmd = function(dispatchers)
 		local jar = vim.loop.os_homedir() .. "/.local/share/apex-language-server/apex-jorje-lsp.jar"
+		-- nvim may not inherit JAVA_HOME (e.g. launched outside a login shell). Ask
+		-- macOS for the JDK directly; plain "java" can resolve to the placeholder
+		-- stub at /usr/local/bin/java, which exits without starting a JVM.
+		local java_home = vim.env.JAVA_HOME
+		if not java_home or java_home == "" then
+			java_home = vim.fn.trim(vim.fn.system({ "/usr/libexec/java_home" }))
+			if vim.v.shell_error ~= 0 then
+				java_home = ""
+			end
+		end
 		local cmd = {
-			vim.env.JAVA_HOME and (vim.env.JAVA_HOME .. "/bin/java") or "java",
+			java_home ~= "" and (java_home .. "/bin/java") or "java",
 			"-cp",
 			jar,
 			"-Ddebug.internal.errors=true",
