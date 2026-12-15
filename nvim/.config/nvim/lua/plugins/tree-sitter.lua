@@ -21,6 +21,8 @@ return {
 			"java",
 			"apex",
 			"soql",
+			"sosl",
+			"sflog",
 			"agentscript",
 		}
 
