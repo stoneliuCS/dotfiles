@@ -3,6 +3,12 @@ return {
 	ft = "markdown",
 	config = function()
 		require("present").setup({
+			-- setup() replaces present's options with its defaults table, which
+			-- has no `syntax`, so it must be restated or parsing slides crashes.
+			syntax = {
+				comment = "%%",
+				stop = "<!%-%-%s*stop%s*%-%->",
+			},
 			executors = {
 				-- Run a ```vim block as Ex commands, capturing :echo output.
 				vim = function(block)
