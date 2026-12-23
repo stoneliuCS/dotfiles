@@ -25,6 +25,7 @@ vim.lsp.config("agentscript_ls", require("config.lsp.agentscript_ls"))
 vim.lsp.config("soql_ls", require("config.lsp.soql_ls"))
 vim.lsp.config("lemminx", require("config.lsp.lemminx"))
 vim.lsp.config("jsonls", require("config.lsp.jsonls"))
+vim.lsp.config("swift", require("config.lsp.swift"))
 
 -- Enable LSPs
 vim.lsp.enable({
@@ -45,4 +46,5 @@ vim.lsp.enable({
 	"soql_ls",
 	"lemminx",
 	"jsonls",
+  "swift"
 })
